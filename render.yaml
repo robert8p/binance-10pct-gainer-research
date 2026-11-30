@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: crypto500-scanner-20261112
+    runtime: python
+    repo: https://github.com/robert8p/binance-10pct-gainer-research
+    branch: crypto500-private-scanner-20261112
+    region: frankfurt
+    plan: 2c-4g
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bootstrap.py
+    healthCheckPath: /healthz
+    maxShutdownDelaySeconds: 60
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.14
+      - key: DATABASE_URL
+        fromDatabase:
+          name: crypto500-ledger-20261112
+          property: connectionString
+      - key: CRYPTO500_API_TOKEN
+        generateValue: true
+      - key: CRYPTO500_BUNDLE_KEY
+        generateValue: true
+      - key: SCANNER_ENABLED
+        value: '1'
+      - key: ALERT_FRESHNESS_SECONDS
+        value: '180'
+      - key: DATABASE_STORAGE_LIMIT_BYTES
+        value: '37580963840'
+      - key: VAPID_SUBJECT
+        value: https://crypto500-live-scanner.robert8p.chatgpt.site
+databases:
+  - name: crypto500-ledger-20261112
+    region: frankfurt
+    plan: 1c-2g
+    diskSizeGB: 35
+    postgresMajorVersion: '18'
+    databaseName: crypto500
+    user: crypto500
+    ipAllowList: []
