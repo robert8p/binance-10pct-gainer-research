@@ -1,0 +1,12 @@
+{
+  "plaintext_sha256": "35d78867bbfc62c81436a7caef052f27ade1fc932f7c14ceea5a735c1f05db47",
+  "ciphertext_sha256": "4d060c32de0d968f2807a46ca079938aaf9d4c821cf5a027c427b180f35b6045",
+  "source_files": 639,
+  "encrypted_bytes": 84231171,
+  "bundle_parts": 113,
+  "key_derivation": {
+    "algorithm": "HPKE-X25519-HKDF-SHA256-AES256GCM-v1",
+    "salt_hex": "cfc4aff4bfa67585b190ce4337b854226064eade6e03b6eac530cec34bcf3ce8",
+    "recipient_public_hex": "e0cfa95879d20995655ad30f450d9438df0724d4a33f2b506d1dd4cadf15bf35"
+  }
+}

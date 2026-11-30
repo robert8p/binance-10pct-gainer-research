@@ -1,0 +1,10 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+httpx[socks]==0.28.1
+numpy==2.3.5
+pandas==2.2.3
+cryptography==50.0.0
+psycopg[binary]==3.3.9
+pywebpush==2.5.0
+zstandard==0.25.0
+websockets==16.0
