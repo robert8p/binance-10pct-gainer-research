@@ -104,12 +104,17 @@ def main():
         raise ValueError("Release part count does not match manifest")
     encoded = b"".join(part.read_bytes().strip() for part in parts)
     payload = base64.b64decode(encoded, validate=True)
+    # Keep only the decoded carrier while authenticated decryption allocates
+    # its temporary buffers, not the larger Base64 representation as well.
+    del encoded
     master = base64.urlsafe_b64decode(os.environ["CRYPTO500_BUNDLE_KEY"])
     plaintext = open_release(master, manifest, payload)
+    del master, payload
     destination = Path("/tmp/crypto500-release")
     destination.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(plaintext), mode="r:gz") as archive:
         archive.extractall(destination, filter="data")
+    del plaintext
     os.chdir(destination)
     if len(sys.argv) > 1:
         command = sys.argv[1]
