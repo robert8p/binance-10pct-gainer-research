@@ -1,12 +1,12 @@
 {
-  "plaintext_sha256": "11871ad9e9605b7af127ad7cf0b25dc0426b2f878d536a005eb779ad4629ded8",
-  "ciphertext_sha256": "6c73df66ad9b07927b031c7010c619d14947e33dc25c947894fcfe1b5db2c174",
-  "source_files": 650,
-  "encrypted_bytes": 84274803,
+  "plaintext_sha256": "efe154a425ff9cc2012c4de2b2bf6b91fcb82008a1321992daed4c12c5b39779",
+  "ciphertext_sha256": "d1c14b29acbe8bc5c6f909e84060ec1eaa61e2ed7a7fb70387ccbb93d184e43b",
+  "source_files": 662,
+  "encrypted_bytes": 84301257,
   "bundle_parts": 113,
   "key_derivation": {
     "algorithm": "HPKE-X25519-HKDF-SHA256-AES256GCM-v1",
-    "salt_hex": "eb20efc4a71536823e1e6ceb3e69ae8f1cd56bb37fbc1388dfe86e084880aa42",
+    "salt_hex": "784182fa2461365c3ecb1f1da5116d6e94ef2b8d8493462a2cbf0838dad628bc",
     "recipient_public_hex": "e0cfa95879d20995655ad30f450d9438df0724d4a33f2b506d1dd4cadf15bf35"
   }
 }
